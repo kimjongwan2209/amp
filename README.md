@@ -2,7 +2,7 @@
 
 Vite 7, React 19, TypeScript로 만든 브라우저 기타 앰프입니다. 기본 데모, 파일 재생, 실시간 모니터링, WAV 저장을 지원합니다. 브라우저에서 추론과 파일 처리가 끝나며 서버로 연주를 보내지 않습니다.
 
-[라이선스 검토 기록](LICENSE-REVIEW.md) · [배포 고지](public/credits.txt)
+[앰프 실행](https://kimjongwan2209.github.io/amp/) · [라이선스 검토 기록](LICENSE-REVIEW.md) · [배포 고지](public/credits.txt)
 
 ## Windows 및 VS Code에서 시작하기
 
@@ -75,6 +75,25 @@ npm run preview
 브라우저 검증은 최초 한 번 `npx playwright install chromium`을 실행하고 `npm run test:e2e`를 실행합니다. 테스트 서버는 별도 포트를 쓰며 가상의 입력 장치로 동작합니다. `$env:TEST_PREVIEW="1"`로 설정한 뒤 다시 실행하면 방금 빌드한 dist를 검사합니다. 기존 데모의 원음과 앰프 세 가지를 저장해 기준 WAV의 해시와 비교합니다. 엔진, 브라우저의 수학 연산 또는 샘플이 달라지면 결과가 달라질 수 있으므로 원인을 먼저 확인하세요.
 
 ## 배포
+
+GitHub Pages는 이 공개 저장소의 `gh-pages` 브랜치 루트를 HTTPS로 제공합니다. `main`은 소스 브랜치이며 소스 변경을 푸시해도 운영 사이트가 자동으로 갱신되지 않습니다. 검토와 테스트를 마친 빌드만 게시하세요.
+
+Windows PowerShell에서 첫 갱신 시 프로젝트 루트에서 다음과 같이 별도 작업 폴더를 준비합니다.
+
+~~~powershell
+git clone --branch gh-pages --single-branch https://github.com/kimjongwan2209/amp.git ../amp-pages
+~~~
+
+갱신할 때마다 `npm ci`, `npm test`, `npm run build`가 모두 통과했는지 확인합니다. 이미 사용 중인 배포 폴더에 미커밋 변경이 있다면 먼저 정리하세요. Git으로 추적하는 자산 중 이전 빌드에만 존재하는 파일도 확인해서 배포 브랜치에서 제외하세요.
+
+~~~powershell
+git -C ../amp-pages pull --ff-only
+Copy-Item -Path ./dist/* -Destination ../amp-pages -Recurse -Force
+git -C ../amp-pages add --all
+git -C ../amp-pages diff --cached --stat
+git -C ../amp-pages commit -m "Update published build"
+git -C ../amp-pages push origin gh-pages
+~~~
 
 공개 서버에는 npm run build로 생성한 dist의 내용만 게시합니다. HTTPS가 있어야 브라우저에서 기타 입력을 사용할 수 있습니다. 데모와 개인 녹음은 기기 안에서 재생하고 처리합니다.
 
