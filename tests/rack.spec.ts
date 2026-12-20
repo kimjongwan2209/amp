@@ -1,0 +1,92 @@
+import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+test('input calibration, tone and WAV IR controls work together', async ({ page }, info) => {
+  page.on('pageerror', (e) => {
+    throw e
+  })
+  await page.goto('/')
+  await page.locator('#play').click()
+  await page.locator('[aria-controls=rack-input]').click()
+  await page.getByRole('button', { name: '자동 보정' }).click()
+  await expect(page.locator('#rack-input p')).toContainText('보정 완료', { timeout: 10000 })
+  await expect(page.getByLabel('Input Trim')).not.toHaveValue('0')
+  await page.locator('[aria-controls=rack-tone]').click()
+  const plot = page.locator('.rack-plot polyline')
+  const before = await plot.getAttribute('points')
+  await page.getByRole('slider', { name: 'MIDDLE' }).press('End')
+  await expect(plot).not.toHaveAttribute('points', before!)
+  await page.getByRole('button', { name: '톤 초기화' }).click()
+  await expect(plot).toHaveAttribute('points', before!)
+  await page.locator('[aria-controls=rack-cab]').click()
+  const on = page.getByRole('button', { name: '캐비닛 전원' })
+  await expect(on).toHaveAttribute('aria-pressed', 'false')
+  await page.getByLabel('캐비닛 IR', { exact: true }).selectOption('closed')
+  await expect(on).toHaveAttribute('aria-pressed', 'true')
+  const file = page.getByLabel('IR 파일')
+  await file.setInputFiles({ name: 'bad.wav', mimeType: 'audio/wav', buffer: Buffer.alloc(50) })
+  await expect(page.locator('#rack-cab [role=alert]')).toBeVisible()
+  const audio = await readFile('src/assets/riff.wav')
+  const buffer = Buffer.alloc(44 + 10000)
+  audio.copy(buffer, 0, 0, 44)
+  buffer.writeUInt32LE(buffer.length - 8, 4)
+  buffer.writeUInt32LE(buffer.length - 44, 40)
+  buffer.writeInt16LE(12000, 44)
+  buffer.writeInt16LE(-5000, 450)
+  await file.setInputFiles({ name: 'speaker.wav', mimeType: 'audio/wav', buffer })
+  await expect(page.locator('[aria-controls=rack-cab]')).toContainText('speaker.wav')
+  await page.getByLabel('Low Cut').fill('130')
+  await page.getByLabel('High Cut').fill('5400')
+  await page.getByLabel('Cab Level').fill('-2')
+  await page.screenshot({ path: info.outputPath('cab.png'), fullPage: true })
+  const download = page.waitForEvent('download')
+  await page.locator('#save').click()
+  const out = await readFile(await (await download).path())
+  expect(out.length).toBe(audio.length)
+  expect(out.subarray(44).some((v) => v !== 0)).toBe(true)
+  await expect(page.locator('#status')).toHaveText('재생 중')
+  for (const id of ['cab', 'tone', 'input']) {
+    if (id !== 'cab') await page.locator('[aria-controls=rack-' + id + ']').click()
+    for (const width of [320, 390, 640, 740, 820, 1000, 1360]) {
+      await page.setViewportSize({ width, height: 820 })
+      expect(
+        await page.locator('#rack-' + id).evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(1)
+      if (width === 390)
+        await page.screenshot({ path: info.outputPath(id + '-mobile.png'), fullPage: true })
+    }
+  }
+})
+
+test('calibrates a live signal and aborts on disconnect', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#connect').click()
+  await page.locator('#listen').click()
+  await expect(page.locator('#device')).toBeVisible()
+  await page.evaluate(async () => {
+    const ctx = new AudioContext({ sampleRate: 44100 })
+    await ctx.resume()
+    const signal = ctx.createOscillator()
+    const gain = ctx.createGain()
+    gain.gain.value = 0.1
+    const dest = ctx.createMediaStreamDestination()
+    signal.connect(gain).connect(dest)
+    signal.start()
+    navigator.mediaDevices.getUserMedia = async () => dest.stream
+  })
+  await page.locator('#listen').click()
+  await expect(page.locator('#live')).toBeVisible()
+  await page.locator('[aria-controls=rack-input]').click()
+  const measure = page.getByRole('button', { name: '자동 보정' })
+  await measure.click()
+  const message = page.locator('#rack-input p')
+  await expect(message).toContainText('보정 완료', { timeout: 10000 })
+  const trim = page.getByLabel('Input Trim')
+  const value = Number(await trim.inputValue())
+  expect(value).toBeGreaterThan(6)
+  expect(value).toBeLessThan(9)
+  await measure.click()
+  await page.locator('#stop').click()
+  await expect(message).toContainText('중단')
+  await expect(trim).toHaveValue(String(value))
+})

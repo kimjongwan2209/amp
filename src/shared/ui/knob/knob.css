@@ -1,0 +1,166 @@
+.control {
+  position: relative;
+  width: 12cqw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15cqw;
+  color: #302419;
+  text-shadow: 0 1px #ffeac17d;
+}
+.control b {
+  font: 900 1.19cqw Arial;
+  letter-spacing: 0.12cqw;
+  position: absolute;
+  top: 1.8cqw;
+}
+.control:has(.dial) {
+  padding-top: 2.35cqw;
+}
+.dial {
+  width: 7.45cqw;
+  height: 7.45cqw;
+  border-radius: 50%;
+  position: relative;
+  box-shadow:
+    0.23cqw 0.45cqw 0.4cqw #2a1703a8,
+    0 0.12cqw 0.16cqw #000;
+}
+.dial input {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  margin: 0;
+  opacity: 0;
+  cursor: ns-resize;
+  touch-action: none;
+  z-index: 2;
+}
+.dial:before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(#ffffff24, #0002 48%, #000b),
+    repeating-conic-gradient(#050505 0deg, #3a3a3a 2deg, #111 3deg 5deg);
+  border: 1px solid #161411;
+}
+.dial:after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 45% 0%, #464644, transparent 66%),
+    linear-gradient(140deg, #282828, #121212 64%, #212120);
+  box-shadow:
+    0 -1px 1px #ffffff54,
+    inset 0 1px 1px #ffffff1c,
+    0 2px 3px 1px #000;
+  border: 1px solid #151515;
+}
+.needle {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angle));
+  z-index: 1;
+}
+.needle:before {
+  content: '';
+  position: absolute;
+  left: 47.4%;
+  width: 5.2%;
+  height: 32%;
+  top: 6%;
+  border-radius: 1px;
+  background: #fff4d8;
+  box-shadow: 0 1px 2px #000;
+}
+.ticks {
+  width: 150%;
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  fill: #33271c;
+  font: bold 10px Arial;
+}
+.reading {
+  position: absolute;
+  bottom: 0.65cqw;
+  background: #211c18;
+  color: #ffad78;
+  border-radius: 5px;
+  font: bold 12px monospace;
+  padding: 3px 7px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  z-index: 3;
+}
+.control:focus-within .reading,
+.dial:hover + .reading {
+  opacity: 1;
+}
+#knobEditor {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(194px, 100vw - 16px);
+  padding: 13px 15px;
+  border-radius: 13px;
+  border-color: #ffffff35;
+  box-shadow: 0 6px 26px #0009;
+  z-index: 10;
+}
+#knobEditor form {
+  display: grid;
+  grid-template-columns: 1fr 56px;
+  align-items: center;
+  gap: 9px;
+}
+#knobName {
+  font: bold 12px Arial;
+  letter-spacing: 1px;
+  color: #f7eee6;
+}
+#cancelValue {
+  justify-self: end;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+}
+#cancelValue .icon {
+  width: 16px;
+}
+#knobValue {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid #ffffff30;
+  border-radius: 6px;
+  background: #121315;
+  color: white;
+  font: bold 18px monospace;
+  text-align: center;
+  user-select: text;
+}
+#knobValue:focus {
+  outline: 1px solid var(--accent);
+}
+#knobEditor .primary {
+  height: 36px;
+  font-size: 13px;
+}
+#knobHint {
+  grid-column: 1/-1;
+  font-size: 12px;
+  color: #bdbdc3;
+}
+#knobValue[aria-invalid='true'] ~ #knobHint {
+  color: #ff967f;
+}

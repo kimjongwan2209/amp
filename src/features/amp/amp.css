@@ -1,0 +1,317 @@
+.bar {
+  margin-bottom: 22px;
+  gap: 14px;
+}
+.picker {
+  position: relative;
+  z-index: 5;
+}
+#current {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  gap: 12px;
+  border-radius: 8px;
+  height: 42px;
+  padding: 0 6px;
+  margin-left: -6px;
+}
+#current .icon:first-child {
+  color: var(--accent);
+  width: 26px;
+  height: 26px;
+}
+#current .icon:last-child {
+  color: #b3b4b8;
+  width: 17px;
+}
+#menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  background: #27282c;
+  border: 1px solid #44454a;
+  box-shadow: 0 15px 44px #000a;
+  border-radius: 12px;
+  padding: 6px;
+  width: 252px;
+}
+#menu button {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 12px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+#menu button:hover {
+  background: #ffffff0a;
+}
+#menu [aria-pressed='true'] {
+  color: var(--accent);
+}
+#menu span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 5px;
+}
+.step {
+  gap: 5px;
+}
+.step button {
+  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  color: #d6d6d8;
+}
+.step .icon {
+  width: 16px;
+}
+#reset {
+  margin-left: auto;
+  color: #babac0;
+  font-size: 13px;
+  height: 36px;
+  gap: 6px;
+}
+#reset .icon {
+  width: 16px;
+}
+.compare {
+  border-radius: 10px;
+  background: #101113;
+  padding: 4px;
+  border: 1px solid #ffffff18;
+  margin-left: 6px;
+}
+.compare button {
+  width: 67px;
+  height: 30px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #a6a7ad;
+}
+.compare [aria-pressed='true'] {
+  background: var(--accent);
+  color: #1b1411;
+}
+.amp {
+  container-type: inline-size;
+  position: relative;
+  margin-bottom: 30px;
+  isolation: isolate;
+  user-select: none;
+}
+.case {
+  padding: 2.3cqw 2.6cqw 2.6cqw;
+  border-radius: 2.4cqw;
+  position: relative;
+  background: linear-gradient(178deg, #464644 0%, #242423 9%, #151514 85%, #111);
+  box-shadow:
+    inset 0 2px 4px #fff4,
+    inset 0 -4px 6px #000,
+    inset 0 0 0 1px #000,
+    0 20px 21px -10px #0009,
+    0 5px 12px #0006;
+}
+.case:before,
+.panel:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--grain);
+  opacity: 0.48;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.amp:after,
+.amp:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: -0.7cqw;
+  width: 8%;
+  height: 1cqw;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #0b0b0b, #353434, #151515, #080808);
+  box-shadow: 0 4px 6px #0008;
+}
+.amp:before {
+  left: 7%;
+}
+.amp:after {
+  right: 7%;
+}
+.grille {
+  height: 18.7cqw;
+  isolation: isolate;
+  border-radius: 1cqw 1cqw 0 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background-color: #121210;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #12121055 0px,
+      #67645b66 1px,
+      #050604aa 2px,
+      transparent 3px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(0deg, #46443e99 0px, #08080599 1px, transparent 2px, transparent 4px),
+    repeating-linear-gradient(48deg, #161614 0px, #59564c 1.5px, #0a0908 2.5px, #15140f 4px);
+  box-shadow:
+    inset 0 4px 12px 2px #000,
+    inset 0 0 38px #000b,
+    0 -2px 1px #b5a17b,
+    0 -3px 4px #000,
+    -2px -1px 1px #9c8b67,
+    2px -1px 1px #9c8b67;
+}
+.grille:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 48% 0%, transparent 18%, #0006), var(--grain);
+  mix-blend-mode: overlay;
+  z-index: -1;
+}
+.script {
+  color: #f4e8ca;
+  font: 8.9cqw/1 Signature;
+  transform: translate(-2%, -4%) rotate(-4deg);
+  filter: drop-shadow(0 0.14cqw 0 #a99d82) drop-shadow(0.15cqw 0.38cqw 0.18cqw #000);
+  transition: filter 0.2s;
+}
+.script svg {
+  width: 95%;
+  position: absolute;
+  bottom: -1.2cqw;
+  left: 10%;
+  transform: rotate(2deg);
+}
+.corner {
+  background: linear-gradient(135deg, #343434 5%, #161615 30%, #393939 45%, #1a1b1a 60%);
+  box-shadow:
+    inset 1px 2px 3px #ffffff38,
+    1px 1px 3px #000a;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 2.45cqw 0.45cqw 0.8cqw 0.45cqw;
+  clip-path: polygon(0 0, 100% 0, 100% 29%, 42% 36%, 35% 48%, 28% 100%, 0 100%);
+  position: absolute;
+}
+.tl {
+  top: 0;
+  left: 0;
+}
+.tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+.bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+.br {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1);
+}
+.panel {
+  height: 15.5cqw;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 1.1cqw;
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background:
+    repeating-linear-gradient(0deg, #fff1 0, transparent 1px, #3b21000c 2px, transparent 3px),
+    linear-gradient(0deg, #64452b44, transparent 17%, #fff2 85%, #4e371a44),
+    linear-gradient(109deg, #ad916a, #e1c89e 24%, #c6a578 49%, #e0c499 68%, #bc9f77 91%, #a78a62);
+  box-shadow:
+    inset 0 2px 1px #fff6,
+    inset 0 0 6px #311b0677,
+    0 3px 3px #000,
+    0 -2px 4px #000;
+}
+.panel:after {
+  opacity: 0.26;
+}
+.socket,
+#power {
+  width: 9.7cqw;
+  padding-top: 2.3cqw;
+}
+.jack {
+  width: 5.8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      #080808 27%,
+      #262627 30%,
+      #080809 38%,
+      #e7e5df 41%,
+      #666 44%,
+      transparent 48%
+    ),
+    conic-gradient(#f4f4ee, #585756, #ededeb, #777774, #dededc, #333, #fbfaf5, #686869, #eee);
+  border: 0.24cqw solid #232321;
+  box-shadow:
+    0.15cqw 0.3cqw 0.25cqw #342714aa,
+    inset 0 0 0 0.3cqw #181716;
+}
+.jewel {
+  width: 4.35cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 33% 25%, #fff8dd 2%, transparent 25%),
+    radial-gradient(#ffda75, #ff5913 60%, #bd2306 72%);
+  border: 0.48cqw solid #29231c;
+  box-shadow:
+    0 0 1.8cqw #ff6919,
+    0.13cqw 0.2cqw 0.2cqw #573b24,
+    inset 0 0 0.5cqw #d13301,
+    0 -1px 1px #fffd;
+}
+#power[aria-pressed='false'] .jewel {
+  filter: brightness(0.38);
+  box-shadow: 0 0.2cqw 0.3cqw #261707;
+}
+#power:hover {
+  color: #201a11;
+}
+.socket:hover {
+  color: #211912;
+}
+#menu {
+  max-height: 45vh;
+  overflow: auto;
+}
+#menu button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.picker {
+  min-width: 0;
+}
+#current {
+  max-width: calc(100% + 6px);
+}
+#current span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

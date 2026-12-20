@@ -1,0 +1,204 @@
+@media (max-width: 800px) {
+  .top,
+  main {
+    width: 92%;
+  }
+  .grille {
+    height: 23cqw;
+  }
+  .panel {
+    height: 18cqw;
+  }
+  .control b {
+    font-size: 1.45cqw;
+  }
+  .dial {
+    width: 8.2cqw;
+    height: 8.2cqw;
+  }
+  .transport {
+    gap: 12px;
+  }
+  .player {
+    padding: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .top {
+    height: 64px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 27px;
+  }
+  main {
+    padding-top: 20px;
+  }
+  .bar {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  #current {
+    font-size: 17px;
+    gap: 5px;
+  }
+  #current .icon:first-child,
+  #reset span,
+  .meter {
+    display: none;
+  }
+  .step {
+    gap: 1px;
+  }
+  .step button {
+    width: 22px;
+    border: none;
+  }
+  .compare {
+    margin-left: 3px;
+    padding: 3px;
+  }
+  .compare button {
+    width: 42px;
+    font-size: 12px;
+    height: 25px;
+  }
+  #reset {
+    width: 26px;
+  }
+  .grille {
+    height: 31cqw;
+  }
+  .script {
+    font-size: 14cqw;
+  }
+  .panel {
+    height: 26cqw;
+    padding: 0;
+  }
+  .control b {
+    font-size: 2cqw;
+    top: 3cqw;
+    letter-spacing: 0;
+  }
+  .socket {
+    display: none;
+  }
+  .dial {
+    width: 10cqw;
+    height: 10cqw;
+  }
+  .control:has(.dial) {
+    width: 15.75cqw;
+    padding-top: 3cqw;
+  }
+  #power {
+    width: 13cqw;
+  }
+  .jewel {
+    width: 7cqw;
+    border-width: 1cqw;
+  }
+  .reading {
+    bottom: -6px;
+  }
+  .amp {
+    margin-bottom: 21px;
+  }
+  .outline {
+    font-size: 12px;
+    gap: 6px;
+    height: 33px;
+    padding: 0 10px;
+  }
+  .player {
+    padding: 16px;
+  }
+  .tools {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #track {
+    font-size: 15px;
+    max-width: calc(100% - 100px);
+  }
+  .tools:after {
+    content: '';
+    width: 100%;
+    order: 1;
+  }
+  #load,
+  #save {
+    order: 2;
+    flex: 1;
+    margin: 0;
+  }
+  .transport {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    gap: 13px;
+    margin-top: 15px;
+  }
+  .wave {
+    grid-column: 1/5;
+    grid-row: 1;
+    margin: 0;
+    height: 61px;
+  }
+  #play {
+    width: 43px;
+    height: 43px;
+  }
+  .times {
+    text-align: right;
+  }
+  #status {
+    margin-right: auto;
+  }
+  footer {
+    font-size: 11px;
+    margin: 15px 2px 0;
+    gap: 6px;
+  }
+}
+@media (max-width: 365px) {
+  .step {
+    display: none;
+  }
+  #current {
+    font-size: 16px;
+  }
+  .times {
+    font-size: 12px;
+  }
+}
+@media (min-width: 801px) and (max-height: 820px) {
+  .top {
+    height: 64px;
+  }
+  main {
+    padding-top: 24px;
+  }
+  .bar {
+    margin-bottom: 16px;
+  }
+  .grille {
+    height: 16cqw;
+  }
+  .amp {
+    margin-bottom: 24px;
+  }
+  .transport {
+    margin-top: 14px;
+  }
+  .player {
+    padding: 17px 23px;
+  }
+  footer {
+    margin-top: 14px;
+  }
+}
