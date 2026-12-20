@@ -1,0 +1,64 @@
+.player #live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  height: auto;
+}
+.live-info strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#input-hint {
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.live-channels {
+  display: flex;
+  gap: 8px;
+  grid-column: 1/-1;
+}
+.live-channels button {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: #151619;
+  color: #bfc0c6;
+  font-size: 12px;
+  font-weight: bold;
+}
+.live-channels button:has(.live-meter) {
+  flex: 1;
+}
+.live-channels button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: #ff814680;
+}
+#live .live-meter {
+  margin: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff20;
+  overflow: hidden;
+  flex: 1;
+}
+.live-meter i {
+  display: block;
+  height: 100%;
+  background: #81d6a9;
+}
+@media (max-width: 480px) {
+  .player #live {
+    gap: 10px;
+  }
+  .live-channels button {
+    padding: 9px 8px;
+    gap: 6px;
+  }
+  .live-info strong {
+    font-size: 13px;
+  }
+}

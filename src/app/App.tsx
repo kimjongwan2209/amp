@@ -6,6 +6,7 @@ import { SignalRack } from '../features/rack/SignalRack'
 import { useAmp } from '../features/amp/useAmp'
 import { Player } from '../features/player/Player'
 import { usePlayer } from '../features/player/usePlayer'
+import { LiveInput } from '../features/input/LiveInput'
 import { InputDialog } from '../features/input/InputDialog'
 import { useGuitarInput } from '../features/input/useGuitarInput'
 import { Icon } from '../shared/ui/Icon'
@@ -20,7 +21,7 @@ export function App() {
   const input = useGuitarInput(engine)
   const [dialog, setDialog] = useState<'help' | 'input' | null>(null)
   const close = () => setDialog(null)
-  const live = !!input.deviceName
+  const live = !!input.session
   useEffect(() => {
     engine.configure(amp.settings)
   }, [engine, amp.settings])
@@ -75,17 +76,12 @@ export function App() {
         <AmpPanel amp={amp} onConnect={connect} />
         <SignalRack amp={amp} engine={engine} running={live || player.playing} />
         <section className="player" aria-label="기타 트랙">
-          {live ? (
-            <div id="live">
-              <Icon name="wave" />
-              <div>
-                <strong>기타 입력 중</strong>
-                <span>{input.deviceName}</span>
-              </div>
-              <button id="stop" className="outline" onClick={input.disconnect}>
-                연결 해제
-              </button>
-            </div>
+          {input.session ? (
+            <LiveInput
+              session={input.session}
+              disconnect={input.disconnect}
+              setMode={amp.setMode}
+            />
           ) : (
             <Player player={player} settings={amp.settings} exporter={exporter} />
           )}
