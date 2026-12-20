@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Dialog } from '../../shared/ui/Dialog'
 import type { ChannelMode } from '../../audio/types'
+import { supportsOutputs } from './latency'
 import { inputError } from './devices'
 import type { GuitarInput } from './useGuitarInput'
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 export function InputDialog({ input, onClose, mode, setMode }: Props) {
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([])
   const [device, setDevice] = useState('')
+  const [outputs, setOutputs] = useState<MediaDeviceInfo[]>([])
+  const [output, setOutput] = useState('')
   const [channel, setChannel] = useState(mode === 'stereo' ? -1 : 0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -23,12 +26,14 @@ export function InputDialog({ input, onClose, mode, setMode }: Props) {
     setError('')
     try {
       if (refresh || !devices.length) {
-        const available = await input.listDevices()
+        const { inputs: available, outputs: nextOutputs } = await input.listDevices()
         controller.signal.throwIfAborted()
         setDevices(available)
+        setOutputs(nextOutputs)
+        if (!nextOutputs.some((d) => d.deviceId === output)) setOutput('')
         setDevice(available.find((d) => d.deviceId === device)?.deviceId ?? available[0].deviceId)
       } else {
-        await input.connect(device, channel, controller.signal)
+        await input.connect(device, channel, controller.signal, output)
         if (channel === -1) setMode('stereo')
         onClose()
       }
@@ -75,8 +80,27 @@ export function InputDialog({ input, onClose, mode, setMode }: Props) {
               <option value="-1">1 + 2 · 스테레오 입력</option>
             </select>
           </label>
+          {supportsOutputs() && outputs.length > 0 && (
+            <label>
+              오디오 출력
+              <select
+                disabled={busy}
+                id="output"
+                value={output}
+                onChange={(e) => setOutput(e.target.value)}
+              >
+                <option value="">시스템 기본 출력</option>
+                {outputs.map((d, i) => (
+                  <option key={d.deviceId} value={d.deviceId}>
+                    {d.label || '출력 ' + (i + 1)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <p>
-            기타를 꽂은 단자에 맞춰 1 또는 2를 선택하세요. 모니터링 중에도 채널을 바꿀 수 있습니다.
+            기타를 꽂은 채널을 선택하세요. 지연을 줄이려면 입출력을 같은 인터페이스로 지정하고 유선
+            헤드폰을 사용하세요.
           </p>
           <button className="outline" disabled={busy} onClick={() => listen(true)}>
             장치 다시 찾기

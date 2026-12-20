@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ChannelMode } from '../../audio/types'
 import type { LiveSession } from './useGuitarInput'
+import { latencyReport } from './latency'
 import './live.css'
 
 function useSignal({ meters, track }: LiveSession) {
@@ -41,6 +42,23 @@ interface Props {
   disconnect: () => void
   setMode: (mode: ChannelMode) => void
 }
+function LatencyInfo({ context, track }: Pick<LiveSession, 'context' | 'track'>) {
+  const [stats, setStats] = useState(() => latencyReport(context, track))
+  useEffect(() => {
+    const id = window.setInterval(() => setStats(latencyReport(context, track)), 1000)
+    return () => window.clearInterval(id)
+  }, [context, track])
+  return (
+    <div className="latency-info">
+      <b>저지연 모드</b>
+      <span>입력 {stats.capture}</span>
+      <span>버퍼 {stats.buffer}</span>
+      <span>출력 {stats.output}</span>
+      <small>브라우저 보고값 · 실제 왕복 지연은 장치에 따라 다릅니다.</small>
+    </div>
+  )
+}
+
 export function LiveInput({ session, disconnect, setMode }: Props) {
   const { channel, meters, route, track } = session
   const { peaks, muted, waiting, active } = useSignal(session)
@@ -49,7 +67,7 @@ export function LiveInput({ session, disconnect, setMode }: Props) {
   const hint = muted
     ? '장치가 음소거되었습니다. 운영체제의 마이크 설정을 확인하세요.'
     : present
-      ? '입력 신호 감지 · 소리가 안 들리면 시스템 출력 장치와 MASTER를 확인하세요.'
+      ? '입력 신호 감지 · 소리가 안 들리면 출력 장치와 MASTER를 확인하세요.'
       : other !== -1
         ? 'CH ' + (other + 1) + '에 신호가 있습니다. 아래 채널을 선택하세요.'
         : waiting
@@ -99,6 +117,7 @@ export function LiveInput({ session, disconnect, setMode }: Props) {
           </button>
         )}
       </div>
+      <LatencyInfo context={session.context} track={track} />
     </div>
   )
 }

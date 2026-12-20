@@ -38,10 +38,22 @@ export class AudioEngine {
   }
 
   async open() {
-    const context = (this.context ??= new AudioContext({
-      sampleRate: SAMPLE_RATE,
-      latencyHint: 'interactive',
-    }))
+    if (!this.context) {
+      // Ask for the smallest supported hardware buffer, not a fixed delay.
+      // Keep the sample rate used to train the recurrent models.
+      try {
+        this.context = new AudioContext({ sampleRate: SAMPLE_RATE, latencyHint: 0 })
+      } catch (error) {
+        if (!(
+          error instanceof TypeError ||
+          error instanceof RangeError ||
+          (error instanceof DOMException && error.name === 'NotSupportedError')
+        ))
+          throw error
+        this.context = new AudioContext({ sampleRate: SAMPLE_RATE, latencyHint: 'interactive' })
+      }
+    }
+    const context = this.context
     await context.resume()
     if (this.context !== context) throw Error('Audio session closed')
     return (this.opening ??= this.createBus(context).catch((err) => {

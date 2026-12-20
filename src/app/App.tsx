@@ -1,6 +1,5 @@
 import { useWavExport } from '../features/export/useWavExport'
 import { useEffect, useState } from 'react'
-import { AudioEngine } from '../audio/web/AudioEngine'
 import { AmpPanel } from '../features/amp/AmpPanel'
 import { SignalRack } from '../features/rack/SignalRack'
 import { useAmp } from '../features/amp/useAmp'
@@ -15,16 +14,13 @@ import { HelpDialog } from './HelpDialog'
 
 export function App() {
   const amp = useAmp()
-  const [engine] = useState(() => new AudioEngine(amp.settings))
+  const { engine } = amp
   const player = usePlayer(engine)
   const exporter = useWavExport(player.setStatus)
   const input = useGuitarInput(engine)
   const [dialog, setDialog] = useState<'help' | 'input' | null>(null)
   const close = () => setDialog(null)
   const live = !!input.session
-  useEffect(() => {
-    engine.configure(amp.settings)
-  }, [engine, amp.settings])
   useEffect(() => () => engine.close(), [engine])
   useEffect(() => {
     engine.onError = () => {

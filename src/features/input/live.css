@@ -62,3 +62,34 @@
     font-size: 13px;
   }
 }
+.latency-info {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  gap: 7px 15px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.latency-info b {
+  color: var(--accent);
+}
+#live .latency-info span {
+  margin: 0;
+  color: #d5d6da;
+}
+.latency-info small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+}
+@media (max-width: 650px) {
+  .latency-info small {
+    margin-left: 0;
+  }
+  .latency-info b {
+    width: 100%;
+  }
+}

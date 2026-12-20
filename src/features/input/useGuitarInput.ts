@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { AudioEngine } from '../../audio/web/AudioEngine'
+import { selectOutput } from './latency'
 import { captureDevices, listDevices } from './devices'
 
 export interface LiveSession {
+  context: AudioContext
   track: MediaStreamTrack
   meters: AnalyserNode[]
   channel: number
@@ -24,20 +26,22 @@ export function useGuitarInput(engine: AudioEngine) {
       cleanup.current()
     }
   }, [])
-  async function connect(id: string, channel: number, signal: AbortSignal) {
+  async function connect(id: string, channel: number, signal: AbortSignal, output = '') {
     const devices = captureDevices()
     const { context, input } = await engine.open()
     signal.throwIfAborted()
-    const media = await devices.getUserMedia({
-      audio: {
-        autoGainControl: false,
-        echoCancellation: false,
-        noiseSuppression: false,
-        channelCount: { ideal: 2 },
-        sampleRate: { ideal: context.sampleRate },
-        deviceId: { exact: id },
-      },
-    })
+    await selectOutput(context, output)
+    signal.throwIfAborted()
+    const audio: MediaTrackConstraints & { latency: ConstrainDouble } = {
+      latency: { ideal: 0 },
+      autoGainControl: false,
+      echoCancellation: false,
+      noiseSuppression: false,
+      channelCount: { ideal: 2 },
+      sampleRate: { ideal: context.sampleRate },
+      deviceId: { exact: id },
+    }
+    const media = await devices.getUserMedia({ audio })
     const nodes: AudioNode[] = []
     function release() {
       for (const node of nodes) node.disconnect()
@@ -69,11 +73,11 @@ export function useGuitarInput(engine: AudioEngine) {
       function route(next: number) {
         if (previous === next) return
         if (previous === -1) source.disconnect(input)
-        else if (previous !== undefined) meters[previous].disconnect(input)
+        else if (previous !== undefined) splitter.disconnect(input, previous, 0)
         if (next === -1) source.connect(input)
-        else meters[next].connect(input)
+        else splitter.connect(input, next, 0)
         previous = next
-        setSession({ track, meters, channel: next, route })
+        setSession({ context, track, meters, channel: next, route })
       }
       track.onended = disconnect
       route(channel)

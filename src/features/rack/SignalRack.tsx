@@ -78,12 +78,7 @@ export function SignalRack({ amp, engine, running }: Props) {
               <br />각 노브가 50일 때를 기준으로 한 응답입니다. 표시 범위 ±20 dB
             </p>
           </div>
-          <button
-            className="outline"
-            onClick={() => {
-              for (const key of ['bass', 'middle', 'treble'] as const) amp.setKnob(key, 50)
-            }}
-          >
+          <button className="outline" onClick={amp.resetTone}>
             톤 초기화
           </button>
         </div>

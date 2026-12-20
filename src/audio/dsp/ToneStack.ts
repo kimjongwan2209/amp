@@ -1,3 +1,4 @@
+import { CONTROL_RAMP } from './Ramp'
 import { SAMPLE_RATE, type AmpSettings } from '../types'
 
 type Controls = Pick<AmpSettings['knobs'], 'bass' | 'middle' | 'treble'>
@@ -130,7 +131,7 @@ export class ToneStack {
   tick(x: number) {
     const y = this.current.tick(x)
     if (!this.next) return y
-    const mix = ++this.fade / 384
+    const mix = ++this.fade / CONTROL_RAMP
     const out = y + mix * (this.next.tick(x) - y)
     if (mix >= 1) {
       this.current = this.next

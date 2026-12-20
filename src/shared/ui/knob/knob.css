@@ -68,6 +68,7 @@
   position: absolute;
   inset: 0;
   transform: rotate(var(--angle));
+  will-change: transform;
   z-index: 1;
 }
 .needle:before {
@@ -98,13 +99,14 @@
   font: bold 12px monospace;
   padding: 3px 7px;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity 0.06s;
   pointer-events: none;
   z-index: 3;
 }
 .control:focus-within .reading,
 .dial:hover + .reading {
   opacity: 1;
+  transition-duration: 0s;
 }
 #knobEditor {
   position: fixed;

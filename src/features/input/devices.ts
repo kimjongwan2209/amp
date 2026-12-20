@@ -8,16 +8,27 @@ export function captureDevices() {
 
 export async function listDevices() {
   const devices = captureDevices()
-  const inputs = async () =>
-    (await devices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && d.deviceId)
+  async function inputs() {
+    const all = await devices.enumerateDevices()
+    return {
+      inputs: all.filter((d) => d.kind === 'audioinput' && d.deviceId),
+      outputs: all.filter(
+        (d) =>
+          d.kind === 'audiooutput' &&
+          d.deviceId &&
+          d.deviceId !== 'default' &&
+          d.deviceId !== 'communications',
+      ),
+    }
+  }
   const known = await inputs()
   // Opening the OS default microphone can fail even if the target USB
   // interface is available. Only open it to reveal protected device labels.
-  if (known.length && known.every((d) => d.label)) return known
+  if (known.inputs.length && known.inputs.every((d) => d.label)) return known
   const probe = await devices.getUserMedia({ audio: true })
   try {
     const available = await inputs()
-    if (!available.length) throw new DOMException('No input devices', 'NotFoundError')
+    if (!available.inputs.length) throw new DOMException('No input devices', 'NotFoundError')
     return available
   } finally {
     for (const track of probe.getTracks()) track.stop()

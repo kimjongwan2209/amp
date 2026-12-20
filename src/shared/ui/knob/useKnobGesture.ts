@@ -75,7 +75,7 @@ export function useKnobGesture(
     const d = drag.current
     if (!d || d.id !== e.pointerId || d.wheel) return
     const delta = d.y - e.clientY + e.clientX - d.x
-    if (!d.moved && Math.abs(delta) < 3) return
+    if (!d.moved && Math.abs(delta) < 1) return
     d.moved = true
     update(d, d.initial + delta / 1.6)
   }

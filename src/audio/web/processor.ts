@@ -22,6 +22,7 @@ declare function registerProcessor(name: string, ctor: typeof Processor): void
 class Processor extends AudioWorkletProcessor {
   private readonly meter = new InputMeter()
   private readonly amp: ChannelAmp
+  private pending?: AmpSettings
   constructor({ processorOptions }: { processorOptions: ProcessorOptions }) {
     super()
     this.amp = new ChannelAmp(processorOptions.presets, processorOptions.settings)
@@ -29,13 +30,18 @@ class Processor extends AudioWorkletProcessor {
     this.port.onmessage = ({ data }: MessageEvent<ProcessorUpdate>) => {
       const { cabinet, ...settings } = data
       if (cabinet?.impulse) impulse = cabinet.impulse
-      this.amp.set({
+      this.pending = {
         ...settings,
         cabinet: cabinet && impulse ? { ...cabinet, impulse } : undefined,
-      })
+      }
     }
   }
   process(inputs: Float32Array[][], outputs: Float32Array[][]) {
+    // Apply the latest drag position before this block's first sample.
+    if (this.pending) {
+      this.amp.set(this.pending)
+      this.pending = undefined
+    }
     const [left, right] = inputs[0]
     if (left) {
       const reading = this.meter.measure(left, right)
